@@ -8,7 +8,6 @@
         "**/.vitest",
         "**/playwright-report",
         "**/test-results",
-        "**/.scratch",
         "..."
     ],
     "lsp": {
