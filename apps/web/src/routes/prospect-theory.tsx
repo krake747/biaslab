@@ -1,5 +1,6 @@
 import { Show, createSignal } from "solid-js"
 
+import { ValueChart } from "../features/prospect-theory/value-chart"
 import { Frame } from "../pattern/frame"
 import { ModuleProgress, type Stage } from "../pattern/module-progress"
 import { ModuleSection } from "../pattern/module-section"
@@ -38,6 +39,9 @@ export default function ProspectTheoryRoute() {
                 <p class="mt-2">
                     Two live charts and a ten-question bet game land here. Nothing you enter leaves this page.
                 </p>
+                <div class="mt-6">
+                    <ValueChart />
+                </div>
             </ModuleSection>
             <ModuleSection id="results-heading">
                 <Heading id="results-heading">Results</Heading>
