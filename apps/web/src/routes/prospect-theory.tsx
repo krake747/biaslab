@@ -5,7 +5,7 @@ import { ExplainerList } from "../features/prospect-theory/explainer-list"
 import { Game } from "../features/prospect-theory/game"
 import { references } from "../features/prospect-theory/references"
 import { Results } from "../features/prospect-theory/results"
-import { ValueChart } from "../features/prospect-theory/value-chart"
+import { ProspectWalkthrough } from "../features/prospect-theory/walkthrough-view"
 import { WeightingChart } from "../features/prospect-theory/weighting-chart"
 import { Frame } from "../pattern/frame"
 import { ModuleProgress, type Stage } from "../pattern/module-progress"
@@ -33,7 +33,7 @@ export default function ProspectTheoryRoute() {
                     Two live charts and a ten-question bet game land here. Nothing you enter leaves this page.
                 </p>
                 <div class="mt-6">
-                    <ValueChart />
+                    <ProspectWalkthrough />
                     <WeightingChart />
                     <Game onComplete={setAnswers} />
                 </div>

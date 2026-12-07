@@ -26,3 +26,114 @@ progress::-webkit-progress-value {
 progress::-moz-progress-bar {
     background-color: #1c1917;
 }
+
+.walkthrough-annotation {
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 250ms ease,
+        filter 250ms ease,
+        width 300ms ease,
+        height 300ms ease;
+}
+
+.walkthrough-annotation-static {
+    transition: opacity 150ms linear;
+}
+
+@keyframes walkthrough-burst {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(0.4);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--burst-x), var(--burst-y), 0) scale(1);
+    }
+}
+
+.walkthrough-burst {
+    animation: walkthrough-burst 1100ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .walkthrough-burst {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+.process-node {
+    display: flex;
+    min-width: 8rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    border: 1px solid #d6d3d1;
+    background-color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    transition:
+        border-color 200ms ease,
+        background-color 200ms ease,
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+.process-node-idle {
+    opacity: 0.55;
+}
+
+.process-node-running {
+    border-color: #1c1917;
+    animation:
+        process-pulse 1500ms ease-in-out infinite,
+        process-jitter 200ms ease-in-out infinite alternate;
+}
+
+.process-node-done {
+    border-color: #16a34a;
+    background-color: #f0fdf4;
+}
+
+.process-node-failed {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+@keyframes process-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(28, 25, 23, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(28, 25, 23, 0.08);
+    }
+}
+
+@keyframes process-jitter {
+    from {
+        transform: rotate(-1deg) translate(-1px, 0);
+    }
+
+    to {
+        transform: rotate(1deg) translate(1px, 0);
+    }
+}
+
+.timeline-track {
+    border-bottom: 1px solid #d6d3d1;
+    background-image: repeating-linear-gradient(to right, transparent 0, transparent 9px, #e7e5e4 9px, #e7e5e4 10px);
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: 100% 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .process-node-running {
+        animation: none;
+    }
+
+    .timeline-cursor {
+        transition: none;
+    }
+}

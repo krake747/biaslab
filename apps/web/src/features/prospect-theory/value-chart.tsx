@@ -1,6 +1,7 @@
 import { MEDIANS, certaintyEquivalent, value } from "@biaslab/core"
 import { For, createMemo, createSignal } from "solid-js"
 
+import { anchor } from "../../pattern/anchor"
 import { type LineSeries, XYLineChart } from "../../pattern/xy-line-chart"
 import { Button } from "../../ui/button"
 import { Heading } from "../../ui/heading"
@@ -17,7 +18,7 @@ function sample(alpha: number, beta: number, lambda: number): Array<{ x: number;
     })
 }
 
-export function ValueChart() {
+export function ValueChart(props: { reveal?: ReadonlyArray<string> }) {
     const [alpha, setAlpha] = createSignal(MEDIANS.alpha)
     const [beta, setBeta] = createSignal(MEDIANS.beta)
     const [lambda, setLambda] = createSignal(MEDIANS.lambda)
@@ -25,10 +26,14 @@ export function ValueChart() {
     const current = createMemo(() => sample(alpha(), beta(), lambda()))
     const ghost = sample(MEDIANS.alpha, MEDIANS.beta, MEDIANS.lambda)
 
-    const series = createMemo<Array<LineSeries>>(() => [
-        { id: "textbook", points: ghost, stroke: "#a8a29e", dash: "5 4", width: 1.5 },
-        { id: "yours", points: current(), stroke: "#1c1917", width: 2.5 },
-    ])
+    const series = createMemo<Array<LineSeries>>(() => {
+        const entries: Array<LineSeries> = [
+            { id: "textbook", points: ghost, stroke: "#a8a29e", dash: "5 4", width: 1.5 },
+            { id: "yours", points: current(), stroke: "#1c1917", width: 2.5 },
+        ]
+
+        return entries.filter((entry) => !props.reveal || props.reveal.includes(entry.id))
+    })
 
     const yDomain = createMemo<readonly [number, number]>(() => {
         const ys = [...ghost, ...current()].map((point) => point.y)
@@ -104,18 +109,20 @@ export function ValueChart() {
                     onInput={setLambda}
                 />
             </div>
-            <XYLineChart
-                label="Value function, your settings against the 1992 textbook curve"
-                series={series()}
-                xDomain={[-200, 200]}
-                yDomain={yDomain()}
-                xLabel="outcome in euros"
-                yLabel="value"
-            />
+            <div ref={anchor("value-chart")}>
+                <XYLineChart
+                    label="Value function, your settings against the 1992 textbook curve"
+                    series={series()}
+                    xDomain={[-200, 200]}
+                    yDomain={yDomain()}
+                    xLabel="outcome in euros"
+                    yLabel="value"
+                />
+            </div>
             <p class="text-sm">
                 The dashed line is the 1992 estimate. Steeper losses bend the curve further below the axis.
             </p>
-            <p aria-live="polite" class="font-semibold">
+            <p aria-live="polite" class="font-semibold" ref={anchor("value-readout")}>
                 {readout()}
             </p>
             <table class="w-full text-left text-sm">
