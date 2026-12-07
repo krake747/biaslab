@@ -42,14 +42,23 @@ export function ProcessDemo() {
         }, 700)
     }
 
+    const fail = () => {
+        clear()
+        setRunning(false)
+        setStates(["done", "failed"])
+    }
+
     onSettled(() => clear)
 
     return (
         <div class="mt-4 flex flex-col gap-3">
             <ProcessNodes nodes={nodes} states={states()} />
-            <div>
+            <div class="flex flex-wrap gap-3">
                 <Button onClick={run} disabled={running()}>
                     Run the two phases
+                </Button>
+                <Button onClick={fail} disabled={running()}>
+                    Fail the second phase
                 </Button>
             </div>
         </div>

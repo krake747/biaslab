@@ -1,31 +1,13 @@
-import { type ParentProps, createEffect, onSettled } from "solid-js"
+import { type ParentProps, createEffect } from "solid-js"
 
-import { cx } from "../ui/cx"
 import { useAnchors } from "./anchor"
+import { AnchorProvider } from "./anchor-provider"
 import { OverlayLayer } from "./overlay"
 import { useWalkthrough } from "./walkthrough"
 
 export function WalkthroughStage(props: ParentProps<{ class?: string }>) {
     const state = useWalkthrough()
     const anchors = useAnchors()
-    let element: HTMLDivElement | undefined
-
-    onSettled(() => {
-        if (!element || !anchors) {
-            return () => {}
-        }
-
-        anchors.setStage(element)
-        anchors.measure()
-
-        const observer = new ResizeObserver(() => anchors.measure())
-        observer.observe(element)
-
-        return () => {
-            observer.disconnect()
-            anchors.setStage(undefined)
-        }
-    })
 
     createEffect(
         () => state.index(),
@@ -41,9 +23,9 @@ export function WalkthroughStage(props: ParentProps<{ class?: string }>) {
     )
 
     return (
-        <div ref={(node) => (element = node)} class={cx("relative", props.class)}>
+        <AnchorProvider class={props.class}>
             {props.children}
             <OverlayLayer />
-        </div>
+        </AnchorProvider>
     )
 }

@@ -1,6 +1,7 @@
 import { For, Show, createSignal } from "solid-js"
 
 import type { TitrationResult } from "../../core/discount"
+import { AnchorProvider } from "../../pattern/anchor-provider"
 import { Timeline } from "../../pattern/timeline"
 import { Button } from "../../ui/button"
 import { Heading } from "../../ui/heading"
@@ -28,20 +29,26 @@ export function PresentBias() {
     }
 
     return (
-        <div class="flex flex-col gap-6">
-            <Heading id="present-bias-heading">Now or later</Heading>
-            <Show when={delays[stage()]} keyed fallback={<PresentBiasResults results={results()} onReset={reset} />}>
-                {(delay) => (
-                    <>
-                        <p class="text-sm">
-                            Titration {stage() + 1} of {delays.length}. Pick the option you prefer at each rung. The
-                            first rung where you switch to the later amount sets your equivalent.
-                        </p>
-                        <Titration delayDays={delay} onDone={done} />
-                    </>
-                )}
-            </Show>
-        </div>
+        <AnchorProvider>
+            <div class="flex flex-col gap-6">
+                <Heading id="present-bias-heading">Now or later</Heading>
+                <Show
+                    when={delays[stage()]}
+                    keyed
+                    fallback={<PresentBiasResults results={results()} onReset={reset} />}
+                >
+                    {(delay) => (
+                        <>
+                            <p class="text-sm">
+                                Titration {stage() + 1} of {delays.length}. Pick the option you prefer at each rung. The
+                                first rung where you switch to the later amount sets your equivalent.
+                            </p>
+                            <Titration delayDays={delay} onDone={done} />
+                        </>
+                    )}
+                </Show>
+            </div>
+        </AnchorProvider>
     )
 }
 

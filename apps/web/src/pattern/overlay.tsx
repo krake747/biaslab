@@ -1,4 +1,4 @@
-import { type Accessor, For, Show, createEffect, createMemo, createSignal } from "solid-js"
+import { type Accessor, For, Show, createEffect, createMemo, createSignal, onSettled } from "solid-js"
 
 import type { AnchorRect } from "../core/rect"
 import {
@@ -304,15 +304,28 @@ function BurstItem(props: {
     count: number | undefined
 }) {
     const [generation, setGeneration] = createSignal(0)
+    const [settled, setSettled] = createSignal(true)
+    let timer: ReturnType<typeof setTimeout> | undefined
 
     createEffect(
         () => props.visible(),
         (visible, previous) => {
             if (visible && !previous) {
                 setGeneration((value) => value + 1)
+                setSettled(false)
+                if (timer) {
+                    clearTimeout(timer)
+                }
+                timer = setTimeout(() => setSettled(true), 1400)
             }
         },
     )
+
+    onSettled(() => () => {
+        if (timer) {
+            clearTimeout(timer)
+        }
+    })
 
     const particles = createMemo(() => {
         const total = Math.max(1, props.count ?? 5)
@@ -327,7 +340,7 @@ function BurstItem(props: {
     })
 
     return (
-        <Show when={!props.reducedMotion()}>
+        <Show when={!props.reducedMotion() && !settled()}>
             <div
                 class="absolute top-0 left-0"
                 style={{
