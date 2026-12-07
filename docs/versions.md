@@ -28,6 +28,7 @@ Current vp-stack pins: `oxfmt` 0.82.0, `oxlint` 1.97.0.
 
 - `@commitlint/cli` 21.3.0 + `@commitlint/config-conventional` 21.3.0
 - `lefthook` 2.3.1 (hook install via `prepare`, skipped on CI)
+- `fallow` 3.54.0 (dep audit + boundary/health gates, `.fallowrc.json`)
 
 - `solid-js` 2.0.5 (`@solidjs/web` 2.0.5 must match)
 - `@solidjs/router` 2.0.1

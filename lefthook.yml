@@ -9,6 +9,8 @@ pre-commit:
       glob: "*.{ts,tsx,js,mjs,cjs,mts,css,md,json,yaml,yml,toml}"
       run: pnpm exec vp fmt {staged_files}
       stage_fixed: true
+    fallow:
+      run: pnpm exec fallow audit --base main --quiet --gate-marker pre-commit
 pre-push:
   commands:
     types:

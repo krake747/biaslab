@@ -12,4 +12,5 @@ overrides:
   vitest@*: "catalog:"
 
 allowBuilds:
+  fallow: true
   lefthook: true
