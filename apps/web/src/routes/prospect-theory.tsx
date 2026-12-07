@@ -1,0 +1,59 @@
+import { Show, createSignal } from "solid-js"
+
+import { type Answer } from "../features/prospect-theory/answers"
+import { ExplainerList } from "../features/prospect-theory/explainer-list"
+import { Game } from "../features/prospect-theory/game"
+import { references } from "../features/prospect-theory/references"
+import { Results } from "../features/prospect-theory/results"
+import { ProspectWalkthrough } from "../features/prospect-theory/walkthrough-view"
+import { WeightingChart } from "../features/prospect-theory/weighting-chart"
+import { Frame } from "../pattern/frame"
+import { ModuleProgress, type Stage } from "../pattern/module-progress"
+import { ModuleSection } from "../pattern/module-section"
+import { ReferenceList } from "../pattern/reference-list"
+import { Anchor } from "../ui/anchor"
+import { Heading } from "../ui/heading"
+
+export default function ProspectTheoryRoute() {
+    const [answers, setAnswers] = createSignal<Array<Answer>>([])
+
+    const current: Stage = "experiment"
+
+    return (
+        <Frame>
+            <Anchor href="/">Back to the lab</Anchor>
+            <h1 class="mt-4 text-2xl font-bold">Prospect Theory Playground</h1>
+            <p class="mt-2 text-sm">Estimation · about 10 minutes</p>
+            <div class="mt-4">
+                <ModuleProgress current={current} />
+            </div>
+            <ModuleSection id="experiment-heading">
+                <Heading id="experiment-heading">Experiment</Heading>
+                <p class="mt-2">
+                    Two live charts and a ten-question bet game land here. Nothing you enter leaves this page.
+                </p>
+                <div class="mt-6">
+                    <ProspectWalkthrough />
+                    <WeightingChart />
+                    <Game onComplete={setAnswers} />
+                </div>
+            </ModuleSection>
+            <ModuleSection id="results-heading">
+                <Heading id="results-heading">Results</Heading>
+                <Show
+                    when={answers().length === 10}
+                    fallback={<p class="mt-2">Play the ten questions above to see your curve and ranges here.</p>}
+                >
+                    <Results answers={answers()} />
+                </Show>
+            </ModuleSection>
+            <ModuleSection id="explainer-heading">
+                <Heading id="explainer-heading">Explainer and sources</Heading>
+                <div class="mt-2">
+                    <ExplainerList />
+                </div>
+            </ModuleSection>
+            <ReferenceList refs={references} />
+        </Frame>
+    )
+}

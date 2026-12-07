@@ -1,0 +1,14 @@
+{
+    "name": "@biaslab/core",
+    "version": "1.0.0",
+    "type": "module",
+    "exports": {
+        ".": "./ts/index.ts"
+    },
+    "scripts": {
+        "fmt": "gleam format .",
+        "fmt:ci": "gleam format --check .",
+        "test": "gleam test --target javascript",
+        "build": "gleam build --target javascript"
+    }
+}

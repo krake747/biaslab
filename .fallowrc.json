@@ -1,0 +1,74 @@
+{
+    "$schema": "./node_modules/fallow/schema.json",
+    "entry": [
+        "apps/web/src/index.tsx",
+        "apps/web/vite.config.ts",
+        "packages/core/ts/index.ts",
+        "void.config.ts",
+        "scripts/recovery.mjs"
+    ],
+    "supportEntry": ["packages/core/src/ffi.mjs"],
+    "ignoreBinaries": ["mise", "gleam"],
+    "rules": {
+        "unused-dependencies": "warn",
+        "unused-dev-dependencies": "warn",
+        "boundary-violation": "error",
+        "policy-violation": "error"
+    },
+    "duplicates": {
+        "ignore": ["**/dist/**"]
+    },
+    "dynamicallyLoaded": ["apps/web/src/routes/**/*.{ts,tsx}"],
+    "health": {
+        "maxCyclomatic": 20,
+        "maxCognitive": 15,
+        "maxCrap": 30
+    },
+    "boundaries": {
+        "zones": [
+            {
+                "name": "core",
+                "patterns": ["apps/web/src/core/**"]
+            },
+            {
+                "name": "ui",
+                "patterns": ["apps/web/src/ui/**"]
+            },
+            {
+                "name": "pattern",
+                "patterns": ["apps/web/src/pattern/**"]
+            },
+            {
+                "name": "features",
+                "patterns": ["apps/web/src/features/**"]
+            },
+            {
+                "name": "routes",
+                "patterns": ["apps/web/src/routes/**"]
+            }
+        ],
+        "rules": [
+            {
+                "from": "core",
+                "allow": ["core"]
+            },
+            {
+                "from": "ui",
+                "allow": ["ui"]
+            },
+            {
+                "from": "pattern",
+                "allow": ["core", "ui", "pattern"]
+            },
+            {
+                "from": "features",
+                "allow": ["core", "ui", "pattern", "features"]
+            },
+            {
+                "from": "routes",
+                "allow": ["core", "ui", "pattern", "features", "routes"]
+            }
+        ]
+    },
+    "ignoreUnresolvedImports": ["../packages/core/build/**"]
+}

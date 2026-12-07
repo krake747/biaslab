@@ -1,0 +1,33 @@
+{
+    "name": "biaslab",
+    "version": "1.0.0",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "check": "mise run check",
+        "build": "mise run build",
+        "fmt": "vp -C apps/web fmt",
+        "fmt:ci": "vp -C apps/web fmt --check",
+        "lint": "vp -C apps/web lint --deny-warnings",
+        "lint:ts": "tsc --noEmit",
+        "test": "vitest run",
+        "test:gleam": "pnpm --filter @biaslab/core test",
+        "audit": "fallow audit --quiet",
+        "prepare": "if [ \"$CI\" = \"true\" ]; then echo \"CI detected: skipping lefthook install\"; else lefthook install; fi"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "21.3.0",
+        "@commitlint/config-conventional": "21.3.0",
+        "@types/node": "26.6.11",
+        "fallow": "3.54.0",
+        "fast-check": "4.11.0",
+        "lefthook": "2.3.1",
+        "typescript": "7.0.2",
+        "vite": "catalog:",
+        "vite-plus": "catalog:",
+        "vitest": "catalog:",
+        "void": "1.13.1"
+    },
+    "packageManager": "pnpm@12.27.0"
+}
