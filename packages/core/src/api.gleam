@@ -210,7 +210,3 @@ pub fn value(
   })
   finish(magnitude)
 }
-
-pub fn double(x: Float) -> Float {
-  x *. 2.0
-}
