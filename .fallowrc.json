@@ -1,7 +1,7 @@
 {
     "$schema": "./node_modules/fallow/schema.json",
     "entry": ["apps/web/src/index.tsx", "apps/web/vite.config.ts", "packages/core/ts/index.ts"],
-    "ignoreBinaries": ["mise"],
+    "ignoreBinaries": ["mise", "gleam"],
     "rules": {
         "unused-dependencies": "warn",
         "unused-dev-dependencies": "warn",

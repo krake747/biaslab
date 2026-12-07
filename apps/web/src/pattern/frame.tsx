@@ -1,4 +1,4 @@
-import { type ParentProps } from "solid-js";
+import { type ParentProps } from "solid-js"
 
 export default function Frame(props: ParentProps) {
     return (
@@ -10,10 +10,7 @@ export default function Frame(props: ParentProps) {
                 Skip to content
             </a>
             <header class="border-b">
-                <nav
-                    aria-label="Primary"
-                    class="mx-auto flex max-w-prose items-center justify-between px-4 py-3"
-                >
+                <nav aria-label="Primary" class="mx-auto flex max-w-prose items-center justify-between px-4 py-3">
                     <a href="/" class="font-semibold">
                         biaslab
                     </a>
@@ -23,10 +20,8 @@ export default function Frame(props: ParentProps) {
                 {props.children}
             </main>
             <footer class="border-t">
-                <p class="mx-auto max-w-prose px-4 py-4 text-sm">
-                    Hypothetical euros only. Nothing is stored or sent.
-                </p>
+                <p class="mx-auto max-w-prose px-4 py-4 text-sm">Hypothetical euros only. Nothing is stored or sent.</p>
             </footer>
         </>
-    );
+    )
 }

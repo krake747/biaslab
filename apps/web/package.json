@@ -5,7 +5,10 @@
     "type": "module",
     "scripts": {
         "dev": "vp dev",
-        "build": "vp build"
+        "build": "vp build",
+        "fmt": "vp fmt",
+        "fmt:ci": "vp fmt --check",
+        "lint": "vp lint --deny-warnings"
     },
     "dependencies": {
         "@solidjs/router": "2.0.1",

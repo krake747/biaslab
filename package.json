@@ -7,11 +7,13 @@
     "scripts": {
         "check": "mise run check",
         "build": "mise run build",
-        "fmt": "vp fmt",
-        "fmt:ci": "vp fmt --check",
-        "lint": "vp lint --deny-warnings",
+        "fmt": "vp -C apps/web fmt",
+        "fmt:ci": "vp -C apps/web fmt --check",
+        "lint": "vp -C apps/web lint --deny-warnings",
         "lint:ts": "tsc --noEmit",
-        "test": "vp test run",
+        "test": "vitest run",
+        "test:gleam": "pnpm --filter @biaslab/core test",
+        "audit": "fallow audit --quiet",
         "prepare": "if [ \"$CI\" = \"true\" ]; then echo \"CI detected: skipping lefthook install\"; else lefthook install; fi"
     },
     "devDependencies": {

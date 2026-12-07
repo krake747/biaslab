@@ -1,7 +1,48 @@
+[env]
+_.path = ["./node_modules/.bin"]
+
 [tools]
 gleam = "1.19.2"
 vp = "1.9.0"
 
-[tasks]
-check = "echo TODO(005): vp fmt --check + vp lint + tsc + tests"
-build = "echo TODO(005): gleam:build then web build"
+[tasks.fmt-web]
+run = "vp -C apps/web fmt --check"
+
+[tasks.fmt-gleam]
+run = "pnpm --filter @biaslab/core fmt:ci"
+
+[tasks.fmt-root]
+run = "vp fmt --check . \"!apps/**\""
+
+[tasks.fmt]
+depends = ["fmt-web", "fmt-gleam", "fmt-root"]
+
+[tasks.lint]
+run = "vp -C apps/web lint --deny-warnings"
+
+[tasks.types]
+run = "tsc --noEmit"
+
+[tasks.test-gleam]
+run = "pnpm --filter @biaslab/core test"
+
+[tasks.test-vit]
+run = "vitest run"
+
+[tasks.audit]
+run = "fallow audit --quiet"
+
+[tasks.test]
+depends = ["test-gleam", "test-vit", "audit"]
+
+[tasks.check]
+depends = ["fmt", "lint", "types", "test"]
+
+[tasks.build-gleam]
+run = "pnpm --filter @biaslab/core build"
+
+[tasks.build-web]
+run = "pnpm --filter @biaslab/web build"
+
+[tasks.build]
+depends = ["build-gleam", "build-web"]

@@ -1,4 +1,4 @@
-import Frame from "../pattern/frame";
+import Frame from "../pattern/frame"
 
 export default function NotFoundRoute() {
     return (
@@ -14,5 +14,5 @@ export default function NotFoundRoute() {
                 </p>
             </section>
         </Frame>
-    );
+    )
 }

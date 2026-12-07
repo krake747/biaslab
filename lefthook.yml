@@ -1,20 +1,30 @@
 pre-commit:
   parallel: true
   commands:
-    lint:
-      glob: "*.{ts,tsx,js,mjs,cjs,mts}"
-      run: pnpm lint {staged_files}
+    lint-web:
+      root: apps/web
+      glob: "**/*.{ts,tsx,js,mjs,cjs,mts}"
+      run: pnpm exec vp lint --deny-warnings {staged_files}
+    fmt-web:
+      root: apps/web
+      glob: "**/*.{ts,tsx,js,mjs,cjs,mts,css,md,json,yaml,yml,toml}"
+      run: pnpm exec vp fmt {staged_files}
       stage_fixed: true
-    fmt:
-      glob: "*.{ts,tsx,js,mjs,cjs,mts,css,md,json,yaml,yml,toml}"
+    fmt-gleam:
+      root: packages/core
+      glob: "**/*.gleam"
+      run: pnpm exec gleam format {staged_files}
+      stage_fixed: true
+    fmt-root:
+      glob: ["*.{json,yaml,yml,toml,md}", "packages/core/*.json", "docs/*.md"]
       run: pnpm exec vp fmt {staged_files}
       stage_fixed: true
     fallow:
       run: pnpm exec fallow audit --base main --quiet --gate-marker pre-commit
 pre-push:
   commands:
-    types:
-      run: pnpm lint:ts
+    check:
+      run: mise run check
 commit-msg:
   commands:
     conventional:

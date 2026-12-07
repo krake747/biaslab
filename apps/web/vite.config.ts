@@ -1,7 +1,7 @@
-import solid from "@solidjs/vite-plugin";
-import tailwindcss from "@tailwindcss/vite";
-import { fileRoutes } from "filesystem-routing/vite";
-import { defineConfig, lazyPlugins } from "vite-plus";
+import solid from "@solidjs/vite-plugin"
+import tailwindcss from "@tailwindcss/vite"
+import { fileRoutes } from "filesystem-routing/vite"
+import { defineConfig, lazyPlugins } from "vite-plus"
 
 export default defineConfig({
     fmt: {
@@ -72,8 +72,7 @@ export default defineConfig({
                 "error",
                 {
                     property: "toLocaleString",
-                    message:
-                        "Pin the locale: use Intl.NumberFormat or Intl.DateTimeFormat with an explicit locale.",
+                    message: "Pin the locale: use Intl.NumberFormat or Intl.DateTimeFormat with an explicit locale.",
                 },
                 {
                     property: "toLocaleDateString",
@@ -98,4 +97,4 @@ export default defineConfig({
     },
     plugins: lazyPlugins(() => [fileRoutes(), solid(), tailwindcss()]),
     resolve: { tsconfigPaths: true },
-});
+})
