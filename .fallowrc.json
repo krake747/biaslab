@@ -4,7 +4,8 @@
         "apps/web/src/index.tsx",
         "apps/web/vite.config.ts",
         "packages/core/ts/index.ts",
-        "void.config.ts"
+        "void.config.ts",
+        "scripts/recovery.mjs"
     ],
     "supportEntry": ["packages/core/src/ffi.mjs"],
     "ignoreBinaries": ["mise", "gleam"],
@@ -68,5 +69,6 @@
                 "allow": ["core", "ui", "pattern", "features", "routes"]
             }
         ]
-    }
+    },
+    "ignoreUnresolvedImports": ["../packages/core/build/**"]
 }

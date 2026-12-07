@@ -167,6 +167,35 @@ fn scale(cached: Cached, weights: Weights) -> Scaled {
   Scaled(delta: divide(gamble -. sure, range), choice: cached.choice)
 }
 
+pub fn probability_from_values(
+  gamble: Float,
+  sure: Float,
+  range: Float,
+  tau: Float,
+) -> Float {
+  clamped(logistic(divide(gamble -. sure, tau *. range)))
+}
+
+pub fn probability_of_gamble(
+  answer: Answer,
+  lambda: Float,
+  gamma: Float,
+  tau: Float,
+) -> Result(Float, api.CoreError) {
+  use prepared <- result.try(prepare(answer))
+  let cached = cache(prepared, lambda)
+  let weights =
+    Weights(
+      w05: weight(0.05, gamma),
+      w20: weight(0.2, gamma),
+      w50: weight(0.5, gamma),
+      w95: weight(0.95, gamma),
+    )
+  let scaled = scale(cached, weights)
+
+  Ok(clamped(logistic(divide(scaled.delta, tau))))
+}
+
 fn scaled_log_likelihood(scaled: Scaled, tau: Float) -> Float {
   let p_gamble = clamped(logistic(divide(scaled.delta, tau)))
   let chosen = case scaled.choice {
@@ -219,17 +248,15 @@ fn tau_grid() -> List(Float) {
   grid(5, 0.02, 0.4)
 }
 
-fn log_prior_lambda(lambda: Float) -> Float {
+fn log_prior_lambda(lambda: Float, sd: Float) -> Float {
   let log_value = natural_log(lambda)
   let deviation = log_value -. natural_log(lambda_mu)
-  0.0
-  -. log_value
-  -. divide(deviation *. deviation, 2.0 *. lambda_sd *. lambda_sd)
+  0.0 -. log_value -. divide(deviation *. deviation, 2.0 *. sd *. sd)
 }
 
-fn log_prior_gamma(gamma: Float) -> Float {
+fn log_prior_gamma(gamma: Float, sd: Float) -> Float {
   let deviation = gamma -. gamma_mu
-  0.0 -. divide(deviation *. deviation, 2.0 *. gamma_sd *. gamma_sd)
+  0.0 -. divide(deviation *. deviation, 2.0 *. sd *. sd)
 }
 
 fn max_float(values: List(Float)) -> Float {
@@ -276,6 +303,14 @@ fn summarise(points: List(#(Float, Float))) -> Estimate {
 }
 
 pub fn fit(answers: List(Answer)) -> Result(Fit, api.CoreError) {
+  fit_with(answers, lambda_sd, gamma_sd)
+}
+
+pub fn fit_with(
+  answers: List(Answer),
+  lambda_prior_sd: Float,
+  gamma_prior_sd: Float,
+) -> Result(Fit, api.CoreError) {
   case answers {
     [] -> Error(api.OutOfRangeParameter)
     _ -> {
@@ -287,7 +322,7 @@ pub fn fit(answers: List(Answer)) -> Result(Fit, api.CoreError) {
       let cells =
         list.index_map(lambdas, fn(lambda, lambda_index) {
           let cached = list.map(prepared, fn(answer) { cache(answer, lambda) })
-          let prior_lambda = log_prior_lambda(lambda)
+          let prior_lambda = log_prior_lambda(lambda, lambda_prior_sd)
 
           list.index_map(gammas, fn(gamma, gamma_index) {
             let weights =
@@ -297,7 +332,7 @@ pub fn fit(answers: List(Answer)) -> Result(Fit, api.CoreError) {
                 w50: weight(0.5, gamma),
                 w95: weight(0.95, gamma),
               )
-            let prior_gamma = log_prior_gamma(gamma)
+            let prior_gamma = log_prior_gamma(gamma, gamma_prior_sd)
             let scaled = list.map(cached, fn(entry) { scale(entry, weights) })
 
             list.index_map(taus, fn(tau, tau_index) {
