@@ -1,7 +1,7 @@
 import { MEDIANS, certaintyEquivalent, value } from "@biaslab/core"
 import { For, createMemo, createSignal } from "solid-js"
 
-import { Chart, niceTicks, type Series } from "../../pattern/chart"
+import { type LineSeries, XYLineChart } from "../../pattern/xy-line-chart"
 import { Button } from "../../ui/button"
 import { Heading } from "../../ui/heading"
 import { Slider } from "../../ui/slider"
@@ -25,9 +25,9 @@ export function ValueChart() {
     const current = createMemo(() => sample(alpha(), beta(), lambda()))
     const ghost = sample(MEDIANS.alpha, MEDIANS.beta, MEDIANS.lambda)
 
-    const series = createMemo<Array<Series>>(() => [
-        { id: "textbook", points: ghost, dashed: true },
-        { id: "yours", points: current() },
+    const series = createMemo<Array<LineSeries>>(() => [
+        { id: "textbook", points: ghost, stroke: "#a8a29e", dash: "5 4", width: 1.5 },
+        { id: "yours", points: current(), stroke: "#1c1917", width: 2.5 },
     ])
 
     const yDomain = createMemo<readonly [number, number]>(() => {
@@ -104,17 +104,17 @@ export function ValueChart() {
                     onInput={setLambda}
                 />
             </div>
-            <Chart
+            <XYLineChart
                 label="Value function, your settings against the 1992 textbook curve"
-                summary="The dashed line is the 1992 estimate. Steeper losses bend the curve further below the axis."
                 series={series()}
                 xDomain={[-200, 200]}
                 yDomain={yDomain()}
-                xTicks={[-200, -100, 0, 100, 200]}
-                yTicks={niceTicks(yDomain())}
                 xLabel="outcome in euros"
                 yLabel="value"
             />
+            <p class="text-sm">
+                The dashed line is the 1992 estimate. Steeper losses bend the curve further below the axis.
+            </p>
             <p aria-live="polite" class="font-semibold">
                 {readout()}
             </p>

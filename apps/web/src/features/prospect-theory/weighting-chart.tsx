@@ -1,7 +1,7 @@
 import { MEDIANS, weight } from "@biaslab/core"
 import { For, createMemo, createSignal } from "solid-js"
 
-import { Chart, type Series } from "../../pattern/chart"
+import { type LineSeries, XYLineChart } from "../../pattern/xy-line-chart"
 import { Button } from "../../ui/button"
 import { Heading } from "../../ui/heading"
 import { Slider } from "../../ui/slider"
@@ -27,10 +27,10 @@ export function WeightingChart() {
     const losses = createMemo(() => sample((p) => weight(p, delta())))
     const diagonal = Array.from({ length: 101 }, (_, index) => ({ x: index / 100, y: index / 100 }))
 
-    const series = createMemo<Array<Series>>(() => [
-        { id: "diagonal", points: diagonal, dash: "2 3", opacity: 0.35 },
-        { id: "gains", points: gains() },
-        { id: "losses", points: losses(), dash: "7 4" },
+    const series = createMemo<Array<LineSeries>>(() => [
+        { id: "diagonal", points: diagonal, stroke: "#d6d3d1", dash: "2 3", width: 1.5 },
+        { id: "gains", points: gains(), stroke: "#1c1917", width: 2.5 },
+        { id: "losses", points: losses(), stroke: "#1c1917", dash: "7 4", width: 2 },
     ])
 
     const rows = createMemo(() =>
@@ -74,17 +74,18 @@ export function WeightingChart() {
                     onInput={setDelta}
                 />
             </div>
-            <Chart
+            <XYLineChart
                 label="Decision weight against stated probability for gains and losses"
-                summary="The diagonal is honest weighting. Below it, large odds are underweighted. Above it, small odds are overweighted. Solid is gains, dashed is losses."
                 series={series()}
                 xDomain={[0, 1]}
                 yDomain={[0, 1]}
-                xTicks={[0, 0.25, 0.5, 0.75, 1]}
-                yTicks={[0, 0.25, 0.5, 0.75, 1]}
                 xLabel="stated probability"
                 yLabel="decision weight"
             />
+            <p class="text-sm">
+                The dotted line is honest weighting. Below it, large odds are underweighted. Above it, small odds are
+                overweighted. Solid is gains, dashed is losses.
+            </p>
             <table class="w-full text-left text-sm">
                 <caption class="sr-only">Decision weights for selected probabilities at your settings</caption>
                 <thead>
