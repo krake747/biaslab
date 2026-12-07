@@ -2,5 +2,20 @@
     "name": "@biaslab/web",
     "version": "0.0.0",
     "private": true,
-    "type": "module"
+    "type": "module",
+    "scripts": {
+        "dev": "vp dev",
+        "build": "vp build"
+    },
+    "dependencies": {
+        "@solidjs/router": "2.0.1",
+        "@solidjs/web": "2.0.5",
+        "solid-js": "2.0.5"
+    },
+    "devDependencies": {
+        "@solidjs/vite-plugin": "3.0.1",
+        "@tailwindcss/vite": "4.3.5",
+        "eslint-plugin-solid": "0.20.1",
+        "tailwindcss": "4.3.5"
+    }
 }

@@ -33,6 +33,8 @@ default 24h supply-chain window).
 - `solid-js` 2.0.5 (`@solidjs/web` 2.0.5 must match)
 - `@solidjs/router` 2.0.1
 - `@solidjs/vite-plugin` 3.0.1
+- `eslint-plugin-solid` 0.20.1 (Solid v2 rule set, `solid: { version: 2 }`)
+- `@types/node` 26.6.11 (root devDep, satisfies root `types: ["node"]`)
 - `vite` 8.4.1 (plain vite, no vite-plus in biaslab)
 - `typescript` 7.0.2
 - `vitest` 5.1.2
