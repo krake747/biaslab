@@ -1,30 +1,18 @@
 .scratch/
 node_modules/
 dist/
-
-# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-
-# environment variables
 .env
 .env.production
-
-# OS / editor
 .DS_Store
-
-# test output
 coverage/
 test-results/
 playwright-report/
 .vitest/
 __screenshots__/
-
-# local deploy / preview
 .lighthouseci/
-
-# gleam + web build output
 packages/core/build/
 apps/web/dist/
