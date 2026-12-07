@@ -28,3 +28,8 @@ __screenshots__/
 # gleam + web build output
 packages/core/build/
 apps/web/dist/
+
+# void + wrangler local state
+.void/
+.void-wrangler.jsonc
+.wrangler/

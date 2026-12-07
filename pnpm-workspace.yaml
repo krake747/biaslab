@@ -12,5 +12,7 @@ overrides:
   vitest@*: "catalog:"
 
 allowBuilds:
+  esbuild: true
   fallow: true
   lefthook: true
+  workerd: true

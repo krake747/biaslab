@@ -18,14 +18,13 @@ pnpm --filter @biaslab/web dev
 
 ## Secrets
 
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are needed to deploy. They
-live in Doppler, never in files.
+`CLOUDFLARE_API_TOKEN` deploys the lab. It lives as a GitHub repo secret for
+CI and in your shell for local deploys, never in files. The account id comes
+from `CLOUDFLARE_ACCOUNT_ID`.
 
-- Local: `doppler run -- wrangler deploy` from `apps/web`, or any command that
-  needs them.
-- Deploy: Doppler syncs them into the GitHub Actions secrets the
-  [`deploy`](.github/workflows/deploy.yml) workflow reads.
-- CI needs no keys: tests are local and the static build reads nothing secret.
+- Local: `void deploy --platform cloudflare` from the repo root after
+  `mise run build`. Prebuilt only: add `--dir apps/web/dist --spa`.
+- CI deploys on main through the same command once the secret is set.
 
 Without keys, all works except deploying.
 

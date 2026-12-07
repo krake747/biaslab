@@ -26,7 +26,8 @@
         "typescript": "7.0.2",
         "vite": "catalog:",
         "vite-plus": "catalog:",
-        "vitest": "catalog:"
+        "vitest": "catalog:",
+        "void": "1.13.1"
     },
     "packageManager": "pnpm@12.27.0"
 }

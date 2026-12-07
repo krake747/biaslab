@@ -16,7 +16,7 @@ pre-commit:
       run: pnpm exec gleam format {staged_files}
       stage_fixed: true
     fmt-root:
-      glob: ["*.{json,yaml,yml,toml,md}", "packages/core/*.json", "docs/*.md"]
+      glob: ["*.{json,yaml,yml,toml,md,ts}", "packages/core/*.json", "docs/*.md"]
       run: pnpm exec vp fmt {staged_files}
       stage_fixed: true
     fallow:

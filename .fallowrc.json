@@ -1,6 +1,11 @@
 {
     "$schema": "./node_modules/fallow/schema.json",
-    "entry": ["apps/web/src/index.tsx", "apps/web/vite.config.ts", "packages/core/ts/index.ts"],
+    "entry": [
+        "apps/web/src/index.tsx",
+        "apps/web/vite.config.ts",
+        "packages/core/ts/index.ts",
+        "void.config.ts"
+    ],
     "supportEntry": ["packages/core/src/ffi.mjs"],
     "ignoreBinaries": ["mise", "gleam"],
     "rules": {
