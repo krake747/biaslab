@@ -5,7 +5,7 @@ export type LabModule = {
     status: "live" | "coming"
     minutes: number
     nature: "estimation" | "demo"
-    path: string | undefined
+    path?: string
 }
 
 export const modules: Array<LabModule> = [

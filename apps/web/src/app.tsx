@@ -4,6 +4,6 @@ import { pageRoutes } from "virtual:file-routes"
 
 const Router = createRouter({ routes: fileRoutes(pageRoutes) })
 
-export default function App() {
+export function App() {
     return <Router>{(props) => <>{props.children}</>}</Router>
 }

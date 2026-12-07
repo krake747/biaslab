@@ -6,6 +6,9 @@ Deploys as static assets to `lab.kevinkraemer.com`. No backend, no storage.
 
 ## Coding rules
 
+Quality is judged by [`CODING_STANDARDS.md`](CODING_STANDARDS.md). The short
+form:
+
 - Write code only; comments only on request.
 - Types over interfaces. Props inline first, module-level for reuse. Fix at source instead of casting.
 - Curly braces on all control statements.

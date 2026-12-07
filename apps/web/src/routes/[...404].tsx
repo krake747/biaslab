@@ -1,4 +1,5 @@
-import Frame from "../pattern/frame"
+import { Frame } from "../pattern/frame"
+import { Anchor } from "../ui/anchor"
 
 export default function NotFoundRoute() {
     return (
@@ -8,9 +9,7 @@ export default function NotFoundRoute() {
                     Nothing here
                 </h1>
                 <p class="mt-4">
-                    <a href="/" class="underline">
-                        Back to home
-                    </a>
+                    <Anchor href="/">Back to home</Anchor>
                 </p>
             </section>
         </Frame>

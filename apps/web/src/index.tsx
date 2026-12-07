@@ -1,6 +1,6 @@
 import { render } from "@solidjs/web"
 
-import App from "./app"
+import { App } from "./app"
 
 import "./app.css"
 

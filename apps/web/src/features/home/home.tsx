@@ -1,4 +1,4 @@
-export default function HomeIntro() {
+export function HomeIntro() {
     return (
         <section aria-labelledby="intro-heading">
             <h1 id="intro-heading" class="text-2xl font-bold">

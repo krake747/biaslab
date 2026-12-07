@@ -1,29 +1,26 @@
-import { For } from "solid-js"
+import { For, Show } from "solid-js"
+
+import { Anchor } from "../ui/anchor"
+import { Heading } from "../ui/heading"
 
 export type Reference = {
     id: string
     label: string
-    doi: string | undefined
+    doi?: string
 }
 
-export default function ReferenceList(props: { refs: Array<Reference> }) {
+export function ReferenceList(props: { refs: Array<Reference> }) {
     return (
         <section aria-labelledby="references-heading" class="mt-8">
-            <h2 id="references-heading" class="text-xl font-bold">
-                References
-            </h2>
+            <Heading id="references-heading">References</Heading>
             <ul class="mt-2 list-disc space-y-1 pl-5">
                 <For each={props.refs}>
                     {(ref) => (
                         <li>
                             {ref.label}{" "}
-                            {ref.doi ? (
-                                <a href={`https://doi.org/${ref.doi}`} class="underline">
-                                    doi:{ref.doi}
-                                </a>
-                            ) : (
-                                <span>no DOI listed</span>
-                            )}
+                            <Show when={ref.doi} fallback={<span>no DOI listed</span>}>
+                                {(doi) => <Anchor href={`https://doi.org/${doi()}`}>doi:{doi()}</Anchor>}
+                            </Show>
                         </li>
                     )}
                 </For>
