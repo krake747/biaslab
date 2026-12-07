@@ -1,5 +1,6 @@
 import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
+import { fileRoutes } from "filesystem-routing/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
@@ -95,6 +96,6 @@ export default defineConfig({
             },
         ],
     },
-    plugins: lazyPlugins(() => [solid(), tailwindcss()]),
+    plugins: lazyPlugins(() => [fileRoutes(), solid(), tailwindcss()]),
     resolve: { tsconfigPaths: true },
 });
