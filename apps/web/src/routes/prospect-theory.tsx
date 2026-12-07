@@ -1,4 +1,8 @@
+import { Show, createSignal } from "solid-js"
+
+import { type Answer } from "../features/prospect-theory/answers"
 import { Game } from "../features/prospect-theory/game"
+import { Results } from "../features/prospect-theory/results"
 import { ValueChart } from "../features/prospect-theory/value-chart"
 import { WeightingChart } from "../features/prospect-theory/weighting-chart"
 import { Frame } from "../pattern/frame"
@@ -22,6 +26,8 @@ const refs: Array<Reference> = [
 ]
 
 export default function ProspectTheoryRoute() {
+    const [answers, setAnswers] = createSignal<Array<Answer>>([])
+
     const current: Stage = "experiment"
 
     return (
@@ -40,12 +46,17 @@ export default function ProspectTheoryRoute() {
                 <div class="mt-6">
                     <ValueChart />
                     <WeightingChart />
-                    <Game />
+                    <Game onComplete={setAnswers} />
                 </div>
             </ModuleSection>
             <ModuleSection id="results-heading">
                 <Heading id="results-heading">Results</Heading>
-                <p class="mt-2">Play the ten questions above to see your curve and ranges here.</p>
+                <Show
+                    when={answers().length === 10}
+                    fallback={<p class="mt-2">Play the ten questions above to see your curve and ranges here.</p>}
+                >
+                    <Results answers={answers()} />
+                </Show>
             </ModuleSection>
             <ModuleSection id="explainer-heading">
                 <Heading id="explainer-heading">Explainer and sources</Heading>

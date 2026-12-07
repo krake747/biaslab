@@ -3,13 +3,7 @@ import { Show, createMemo, createSignal } from "solid-js"
 
 import { Button } from "../../ui/button"
 import { Heading } from "../../ui/heading"
-
-type Answer = {
-    id: string
-    choice: Choice
-}
-
-const ladderSteps = 4
+import { type Answer, ladderSteps } from "./answers"
 
 const euro = (amount: number) => `€${amount.toFixed(amount % 1 === 0 ? 0 : 2)}`
 
@@ -20,7 +14,7 @@ function shuffled(items: Array<Item>): Array<Item> {
         .map((entry) => entry.item)
 }
 
-export function Game() {
+export function Game(props: { onComplete: (answers: Array<Answer>) => void }) {
     const [history, setHistory] = createSignal<Array<Answer>>([])
     const [order, setOrder] = createSignal(shuffled(itemBank()))
 
@@ -48,7 +42,11 @@ export function Game() {
     const choose = (choice: Choice) => {
         const item = currentItem()
         const id = item?.id ?? `A${step() + 1}`
-        setHistory([...history(), { id, choice }])
+        const next = [...history(), { id, choice }]
+        setHistory(next)
+        if (next.length === total()) {
+            props.onComplete(next)
+        }
     }
 
     const back = () => {
@@ -58,6 +56,7 @@ export function Game() {
     const restart = () => {
         setHistory([])
         setOrder(shuffled(itemBank()))
+        props.onComplete([])
     }
 
     const prompt = createMemo(() => {

@@ -31,6 +31,8 @@ import {
     Item$Item$domain,
     Item$Item$id,
     Item$Item$sure,
+    Bracket$Bracket$high,
+    Bracket$Bracket$low,
     type Bracket,
     item_bank,
     ladder_gain,
@@ -154,6 +156,10 @@ export function ladderGain(ladder: Ladder): number {
 
 export function ladderNext(ladder: Ladder, choice: Choice): Ladder {
     return ladder_next(ladder, choice === "gamble" ? Choice$Gamble() : Choice$Sure());
+}
+
+export function ladderBounds(ladder: Ladder): { low: number; high: number } {
+    return { low: Bracket$Bracket$low(ladder), high: Bracket$Bracket$high(ladder) };
 }
 
 export function ladderRatio(ladder: Ladder): CoreResult<number> {
