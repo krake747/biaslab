@@ -4,6 +4,8 @@ export type Series = {
     id: string
     points: Array<{ x: number; y: number }>
     dashed?: boolean
+    dash?: string
+    opacity?: number
 }
 
 type ChartProps = {
@@ -14,6 +16,8 @@ type ChartProps = {
     yDomain: readonly [number, number]
     xTicks: Array<number>
     yTicks: Array<number>
+    xLabel: string
+    yLabel: string
 }
 
 const width = 480
@@ -116,13 +120,16 @@ export function Chart(props: ChartProps) {
                             fill="none"
                             stroke="currentColor"
                             stroke-width={series.dashed ? 1.5 : 2.5}
-                            stroke-dasharray={series.dashed ? "5 4" : undefined}
-                            stroke-opacity={series.dashed ? 0.5 : 1}
+                            stroke-dasharray={series.dash ?? (series.dashed ? "5 4" : undefined)}
+                            stroke-opacity={series.opacity ?? (series.dashed ? 0.5 : 1)}
                         />
                     )}
                 </For>
                 <text x={width / 2} y={height - 2} text-anchor="middle" font-size="10">
-                    outcome in euros
+                    {props.xLabel}
+                </text>
+                <text x={4} y={padding.top} font-size="10">
+                    {props.yLabel}
                 </text>
             </svg>
             <figcaption class="mt-2 text-sm">{props.summary}</figcaption>

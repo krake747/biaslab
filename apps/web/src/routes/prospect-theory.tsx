@@ -1,6 +1,7 @@
 import { Show, createSignal } from "solid-js"
 
 import { ValueChart } from "../features/prospect-theory/value-chart"
+import { WeightingChart } from "../features/prospect-theory/weighting-chart"
 import { Frame } from "../pattern/frame"
 import { ModuleProgress, type Stage } from "../pattern/module-progress"
 import { ModuleSection } from "../pattern/module-section"
@@ -41,6 +42,7 @@ export default function ProspectTheoryRoute() {
                 </p>
                 <div class="mt-6">
                     <ValueChart />
+                    <WeightingChart />
                 </div>
             </ModuleSection>
             <ModuleSection id="results-heading">

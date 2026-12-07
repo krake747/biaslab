@@ -112,6 +112,8 @@ export function ValueChart() {
                 yDomain={yDomain()}
                 xTicks={[-200, -100, 0, 100, 200]}
                 yTicks={niceTicks(yDomain())}
+                xLabel="outcome in euros"
+                yLabel="value"
             />
             <p aria-live="polite" class="font-semibold">
                 {readout()}
