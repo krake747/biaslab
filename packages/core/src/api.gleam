@@ -48,6 +48,45 @@ fn finish(v: Float) -> Result(Float, CoreError) {
   }
 }
 
+fn check_weight_inputs(p: Float, gamma: Float) -> Result(Nil, CoreError) {
+  case is_finite(p) && is_finite(gamma) {
+    False -> Error(NonFiniteInput)
+    True ->
+      case p <. 0.0 || p >. 1.0 {
+        True -> Error(OutOfRangeParameter)
+        False -> Ok(Nil)
+      }
+  }
+}
+
+pub const gamma_1992: Float = 0.61
+
+pub const delta_1992: Float = 0.69
+
+pub fn weight(p: Float, gamma: Float) -> Result(Float, CoreError) {
+  use _ <- result.try(check_weight_inputs(p, gamma))
+  use numerator <- result.try(safe_power(p, gamma))
+  use rest <- result.try(safe_power(1.0 -. p, gamma))
+  use inv_gamma <- result.try(
+    float.divide(1.0, by: gamma)
+    |> result.map_error(fn(_) { UndefinedPower }),
+  )
+  use scaled <- result.try(safe_power(numerator +. rest, inv_gamma))
+  use ratio <- result.try(
+    float.divide(numerator, by: scaled)
+    |> result.map_error(fn(_) { UndefinedPower }),
+  )
+  finish(ratio)
+}
+
+pub fn weight_gain(p: Float) -> Result(Float, CoreError) {
+  weight(p, gamma_1992)
+}
+
+pub fn weight_loss(p: Float) -> Result(Float, CoreError) {
+  weight(p, delta_1992)
+}
+
 pub fn value(
   x: Float,
   alpha: Float,
