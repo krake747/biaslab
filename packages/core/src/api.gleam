@@ -1,4 +1,5 @@
 import gleam/float
+import gleam/list
 import gleam/result
 
 pub type CoreError {
@@ -85,6 +86,112 @@ pub fn weight_gain(p: Float) -> Result(Float, CoreError) {
 
 pub fn weight_loss(p: Float) -> Result(Float, CoreError) {
   weight(p, delta_1992)
+}
+
+fn check_outcome(outcome: #(Float, Float)) -> Result(Nil, CoreError) {
+  let #(x, p) = outcome
+  case is_finite(x) && is_finite(p) {
+    False -> Error(NonFiniteInput)
+    True ->
+      case p <. 0.0 || p >. 1.0 {
+        True -> Error(OutOfRangeParameter)
+        False -> Ok(Nil)
+      }
+  }
+}
+
+fn check_prospect(outcomes: List(#(Float, Float))) -> Result(Nil, CoreError) {
+  use _ <- result.try(
+    list.fold(outcomes, Ok(Nil), fn(acc, outcome) {
+      use _ <- result.try(acc)
+      check_outcome(outcome)
+    }),
+  )
+  let total = list.fold(outcomes, 0.0, fn(sum, outcome) { sum +. outcome.1 })
+  case float.loosely_equals(total, with: 1.0, tolerating: 0.000000001) {
+    True -> Ok(Nil)
+    False -> Error(OutOfRangeParameter)
+  }
+}
+
+fn accumulate_side(
+  ranked: List(#(Float, Float)),
+  weigh: fn(Float) -> Result(Float, CoreError),
+  alpha: Float,
+  beta: Float,
+  lambda: Float,
+) -> Result(Float, CoreError) {
+  use #(_, total) <- result.try(
+    list.fold(ranked, Ok(#(0.0, 0.0)), fn(acc, outcome) {
+      use #(cum, total) <- result.try(acc)
+      let #(x, p) = outcome
+      let next = cum +. p
+      use w_next <- result.try(weigh(next))
+      use w_prev <- result.try(weigh(cum))
+      use v <- result.try(value(x, alpha, beta, lambda))
+      Ok(#(next, total +. { w_next -. w_prev } *. v))
+    }),
+  )
+  Ok(total)
+}
+
+pub fn prospect_value(
+  outcomes: List(#(Float, Float)),
+  alpha: Float,
+  beta: Float,
+  lambda: Float,
+) -> Result(Float, CoreError) {
+  use _ <- result.try(check_prospect(outcomes))
+  let #(gains, losses) = list.partition(outcomes, fn(o) { o.0 >=. 0.0 })
+  let ranked_gains = list.sort(gains, by: fn(a, b) { float.compare(b.0, a.0) })
+  let ranked_losses =
+    list.sort(losses, by: fn(a, b) { float.compare(a.0, b.0) })
+  use gain_value <- result.try(accumulate_side(
+    ranked_gains,
+    weight_gain,
+    alpha,
+    beta,
+    lambda,
+  ))
+  use loss_value <- result.try(accumulate_side(
+    ranked_losses,
+    weight_loss,
+    alpha,
+    beta,
+    lambda,
+  ))
+  finish(gain_value +. loss_value)
+}
+
+pub fn certainty_equivalent(
+  v: Float,
+  alpha: Float,
+  beta: Float,
+  lambda: Float,
+) -> Result(Float, CoreError) {
+  use _ <- result.try(check_inputs(v, alpha, beta, lambda))
+  case v >=. 0.0 {
+    True -> {
+      use inv <- result.try(
+        float.divide(1.0, by: alpha)
+        |> result.map_error(fn(_) { UndefinedPower }),
+      )
+      use root <- result.try(safe_power(v, inv))
+      finish(root)
+    }
+    False -> {
+      use scaled <- result.try(
+        float.divide(float.negate(v), by: lambda)
+        |> result.map_error(fn(_) { UndefinedPower }),
+      )
+      use inv <- result.try(
+        float.divide(1.0, by: beta)
+        |> result.map_error(fn(_) { UndefinedPower }),
+      )
+      use root <- result.try(safe_power(scaled, inv))
+      finish(0.0 -. root)
+    }
+  }
 }
 
 pub fn value(
