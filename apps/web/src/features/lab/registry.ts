@@ -31,10 +31,10 @@ export const modules: Array<LabModule> = [
         slug: "present-bias",
         title: "Present Bias",
         promise: "Two titrations find the discount rate where now stops beating later.",
-        status: "coming",
+        status: "live",
         minutes: 5,
         nature: "estimation",
-        path: undefined,
+        path: "/present-bias",
     },
     {
         slug: "disposition",
