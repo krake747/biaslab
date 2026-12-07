@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.{ts,tsx,js,mjs,cjs,mts}"
+      run: pnpm lint {staged_files}
+      stage_fixed: true
+    fmt:
+      glob: "*.{ts,tsx,js,mjs,cjs,mts,css,md,json,yaml,yml,toml}"
+      run: pnpm exec vp fmt {staged_files}
+      stage_fixed: true
+pre-push:
+  commands:
+    types:
+      run: pnpm lint:ts
+commit-msg:
+  commands:
+    conventional:
+      run: pnpm commitlint --edit {1}
