@@ -24,6 +24,7 @@ depends = ["fmt-web", "fmt-gleam", "fmt-root"]
 run = "vp -C apps/web lint --deny-warnings"
 
 [tasks.types]
+depends = ["build-gleam"]
 run = "tsc --noEmit"
 
 [tasks.test-gleam]
