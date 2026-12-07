@@ -13,7 +13,3 @@ overrides:
 
 allowBuilds:
   lefthook: true
-
-# Fresh vp-stack bumps can pull packages published within pnpm's 24h
-# minimumReleaseAge window. If install rejects them, re-add temporary
-# minimumReleaseAgeExclude pins for the flagged name@version pairs.

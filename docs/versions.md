@@ -21,11 +21,8 @@ Source of truth for "latest" at scaffold time. Recheck before 002.
 `vp` 1.9.0 (mise tool). `vite-plus` 1.9.0 + `vite-plus-core` 8.4.0 via workspace
 catalog, `vite@*` overridden to `vite-plus-core` (same as `kevinkraemer`).
 `oxfmt` / `oxlint` come with the `vp` stack, no direct deps.
-Current vp-stack pins: `oxfmt` 0.82.0, `oxlint` 1.97.0 (both published
-2026-12-07, inside the default 24h supply-chain window at the time).
-`pnpm install` passes from the committed lockfile with no excludes; only a
-fresh resolution pulling young packages needs temporary
-`minimumReleaseAgeExclude` pins (see `pnpm-workspace.yaml` comment).
+Current vp-stack pins: `oxfmt` 0.82.0, `oxlint` 1.97.0.
+`pnpm install` passes from the committed lockfile with no excludes.
 
 ## Root tooling
 
