@@ -2,7 +2,7 @@
 
 Simple static SPA lab: Solid 2 + Tailwind v4, TypeScript, Vite via `vp`.
 Maths core in Gleam compiled to JavaScript, behind a typed TS wrapper.
-Deploys as static assets to `lab.kevinkraemer.com`. No backend, no storage.
+Deploys as static assets to `biaslab.kevinkraemer.com`. No backend, no storage.
 
 ## Coding rules
 

@@ -15,7 +15,7 @@ or storage call.
 - Solid 2 and Tailwind v4, built by Vite through `vp`
 - Maths core in Gleam compiled to JavaScript, behind a typed TypeScript wrapper
 - Charts by TanStack Charts through its DOM host
-- Static deploy to Cloudflare Workers, served at `lab.kevinkraemer.com`
+- Static deploy to Cloudflare Workers, served at `biaslab.kevinkraemer.com`
 
 ## Develop
 
