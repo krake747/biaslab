@@ -1,14 +1,17 @@
 import {
+    type FitAnswer,
     MEDIANS,
     certaintyEquivalent,
+    fit,
     lambdaFromRatio,
     ladderBounds,
+    ladderGain,
     ladderNext,
     ladderRatio,
     ladderStart,
     value,
 } from "@biaslab/core"
-import { For, createMemo, createSignal } from "solid-js"
+import { For, Show, createMemo, createSignal } from "solid-js"
 
 import { type LineSeries, XYLineChart } from "../../pattern/xy-line-chart"
 import { cx } from "../../ui/cx"
@@ -41,6 +44,26 @@ export function Results(props: { answers: Array<Answer> }) {
     })
 
     const bounds = createMemo(() => ladderBounds(bracket()))
+
+    const fitAnswers = createMemo<Array<FitAnswer>>(() => {
+        const answers: Array<FitAnswer> = []
+        let current = ladderStart()
+        for (const [index, answer] of props.answers.entries()) {
+            if (index < ladderSteps) {
+                answers.push({ kind: "ladder", gain: ladderGain(current), choice: answer.choice })
+                current = ladderNext(current, answer.choice)
+            } else {
+                answers.push({ kind: "item", id: answer.id, choice: answer.choice })
+            }
+        }
+
+        return answers
+    })
+
+    const fitted = createMemo(() => {
+        const result = fit(fitAnswers())
+        return result.ok ? result.value : undefined
+    })
     const ratio = createMemo(() => ladderRatio(bracket()))
     const lambda = createMemo(() => {
         const result = ratio()
@@ -102,7 +125,15 @@ export function Results(props: { answers: Array<Answer> }) {
                     <p class="mt-1 text-2xl font-bold">
                         {lambdaValue() === undefined ? "n/a" : lambdaValue()?.toFixed(2)}
                     </p>
-                    <p class="mt-1 text-sm">lambda = (break-even gain / loss) raised to alpha.</p>
+                    <p class="mt-1 text-sm">From the bracket midpoint, raised to the assumed alpha.</p>
+                    <Show when={fitted()}>
+                        {(estimate) => (
+                            <p class="mt-2 text-sm">
+                                Full fit: {estimate().lambda.median.toFixed(2)} (80% interval{" "}
+                                {estimate().lambda.low.toFixed(2)} to {estimate().lambda.high.toFixed(2)}).
+                            </p>
+                        )}
+                    </Show>
                 </div>
                 <div>
                     <h3 class="font-semibold">Assumed alpha</h3>
@@ -134,10 +165,14 @@ export function Results(props: { answers: Array<Answer> }) {
             <p aria-live="polite">With these settings, losing €100 hurts as much as winning {readout()}.</p>
             <div>
                 <h3 class="font-semibold">Probability weighting</h3>
-                <p class="mt-1 text-sm">
-                    Your odds answers are recorded, but gamma is not estimated yet. That needs the full grid fit, so no
-                    weighting range is shown here rather than a made-up one.
-                </p>
+                <Show when={fitted()} fallback={<p class="mt-1 text-sm">The grid fit needs ten answers.</p>}>
+                    {(estimate) => (
+                        <p class="mt-1 text-sm">
+                            gamma {estimate().gamma.median.toFixed(2)}, 80% interval {estimate().gamma.low.toFixed(2)}{" "}
+                            to {estimate().gamma.high.toFixed(2)}. One gamma covers gains and losses in this fit.
+                        </p>
+                    )}
+                </Show>
             </div>
             <div>
                 <h3 class="font-semibold">How sure is this?</h3>

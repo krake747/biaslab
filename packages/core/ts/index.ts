@@ -21,6 +21,21 @@ import {
     Result$isOk,
     Result$Ok$0,
 } from "../build/dev/javascript/biaslab_core/gleam.mjs";
+import {
+    Answer$ItemAnswer,
+    Answer$LadderAnswer,
+    Estimate$Estimate$high,
+    Estimate$Estimate$low,
+    Estimate$Estimate$median,
+    Fit$Fit$gamma,
+    Fit$Fit$lambda,
+    Fit$Fit$tau,
+    fit as gleamFit,
+} from "../build/dev/javascript/biaslab_core/fitter.mjs";
+import type {
+    Answer$ as GleamFitAnswer,
+    Fit as GleamFit,
+} from "../build/dev/javascript/biaslab_core/fitter.mjs";
 import type { List, Result } from "../build/dev/javascript/prelude.d.mts";
 import {
     Choice$Gamble,
@@ -168,4 +183,61 @@ export function ladderRatio(ladder: Ladder): CoreResult<number> {
 
 export function lambdaFromRatio(ratio: number, alpha: number): CoreResult<number> {
     return toResult<number>(lambda_from_ratio(ratio, alpha));
+}
+
+export type Estimate = {
+    median: number;
+    low: number;
+    high: number;
+};
+
+export type FitResult = {
+    lambda: Estimate;
+    gamma: Estimate;
+    tau: Estimate;
+};
+
+export type FitAnswer =
+    | { kind: "ladder"; gain: number; choice: Choice }
+    | { kind: "item"; id: string; choice: Choice };
+
+function choiceValue(choice: Choice) {
+    return choice === "gamble" ? Choice$Gamble() : Choice$Sure();
+}
+
+function toGleamAnswer(answer: FitAnswer): GleamFitAnswer {
+    return answer.kind === "ladder"
+        ? Answer$LadderAnswer(answer.gain, choiceValue(answer.choice))
+        : Answer$ItemAnswer(answer.id, choiceValue(answer.choice));
+}
+
+function toGleamAnswers(answers: Array<FitAnswer>): List<GleamFitAnswer> {
+    let out: List<GleamFitAnswer> = List$Empty();
+    for (const answer of [...answers].reverse()) {
+        out = List$NonEmpty(toGleamAnswer(answer), out);
+    }
+
+    return out;
+}
+
+function toEstimate(raw: Parameters<typeof Estimate$Estimate$median>[0]): Estimate {
+    return {
+        median: Estimate$Estimate$median(raw),
+        low: Estimate$Estimate$low(raw),
+        high: Estimate$Estimate$high(raw),
+    };
+}
+
+function toFit(raw: GleamFit): FitResult {
+    return {
+        lambda: toEstimate(Fit$Fit$lambda(raw)),
+        gamma: toEstimate(Fit$Fit$gamma(raw)),
+        tau: toEstimate(Fit$Fit$tau(raw)),
+    };
+}
+
+export function fit(answers: Array<FitAnswer>): CoreResult<FitResult> {
+    const result = toResult<GleamFit>(gleamFit(toGleamAnswers(answers)));
+
+    return result.ok ? { ok: true, value: toFit(result.value) } : result;
 }

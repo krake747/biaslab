@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { expect, it } from "vitest";
-import { MEDIANS, certaintyEquivalent, prospectValue, value, weight } from "./index.js";
+import { MEDIANS, certaintyEquivalent, fit, prospectValue, value, weight } from "./index.js";
 
 const nonFinite = () =>
     fc.oneof(
@@ -140,4 +140,30 @@ it("is deterministic and JSON-plain", () => {
             },
         ),
     );
+});
+
+it("fits the ten answered questions", () => {
+    const answers = [
+        { kind: "ladder" as const, gain: 245, choice: "sure" as const },
+        { kind: "ladder" as const, gain: 422.5, choice: "gamble" as const },
+        { kind: "ladder" as const, gain: 333.75, choice: "gamble" as const },
+        { kind: "ladder" as const, gain: 289.375, choice: "gamble" as const },
+        { kind: "item" as const, id: "F1", choice: "gamble" as const },
+        { kind: "item" as const, id: "F2", choice: "sure" as const },
+        { kind: "item" as const, id: "F3", choice: "sure" as const },
+        { kind: "item" as const, id: "F4", choice: "gamble" as const },
+        { kind: "item" as const, id: "M1", choice: "sure" as const },
+        { kind: "item" as const, id: "M2", choice: "gamble" as const },
+    ];
+    const result = fit(answers);
+
+    expect(result.ok && result.value.lambda.low <= 2.25).toBe(true);
+    expect(result.ok && result.value.lambda.high >= 2.25).toBe(true);
+    expect(result.ok && result.value.gamma.median > 0.3 && result.value.gamma.median < 1).toBe(
+        true,
+    );
+});
+
+it("rejects an empty answer set", () => {
+    expect(fit([])).toEqual({ ok: false, error: { kind: "OutOfRangeParameter" } });
 });
