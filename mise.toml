@@ -5,6 +5,9 @@ _.path = ["./node_modules/.bin"]
 gleam = "1.19.2"
 vp = "1.9.0"
 
+[tasks.install]
+run = "pnpm install --frozen-lockfile"
+
 [tasks.fmt-web]
 run = "vp -C apps/web fmt --check"
 
