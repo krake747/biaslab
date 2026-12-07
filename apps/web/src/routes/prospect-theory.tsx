@@ -1,5 +1,4 @@
-import { Show, createSignal } from "solid-js"
-
+import { Game } from "../features/prospect-theory/game"
 import { ValueChart } from "../features/prospect-theory/value-chart"
 import { WeightingChart } from "../features/prospect-theory/weighting-chart"
 import { Frame } from "../pattern/frame"
@@ -7,7 +6,6 @@ import { ModuleProgress, type Stage } from "../pattern/module-progress"
 import { ModuleSection } from "../pattern/module-section"
 import { ReferenceList, type Reference } from "../pattern/reference-list"
 import { Anchor } from "../ui/anchor"
-import { Button } from "../ui/button"
 import { Heading } from "../ui/heading"
 
 const refs: Array<Reference> = [
@@ -24,7 +22,6 @@ const refs: Array<Reference> = [
 ]
 
 export default function ProspectTheoryRoute() {
-    const [runs, setRuns] = createSignal(1)
     const current: Stage = "experiment"
 
     return (
@@ -43,24 +40,18 @@ export default function ProspectTheoryRoute() {
                 <div class="mt-6">
                     <ValueChart />
                     <WeightingChart />
+                    <Game />
                 </div>
             </ModuleSection>
             <ModuleSection id="results-heading">
                 <Heading id="results-heading">Results</Heading>
-                <div class="mt-2">
-                    <Show when={runs() > 0} fallback={<p>No run yet. Play again starts a fresh one.</p>}>
-                        <p>Run {runs()} of the stub. Real curves and ranges arrive with the game.</p>
-                    </Show>
-                </div>
+                <p class="mt-2">Play the ten questions above to see your curve and ranges here.</p>
             </ModuleSection>
             <ModuleSection id="explainer-heading">
                 <Heading id="explainer-heading">Explainer and sources</Heading>
                 <p class="mt-2">What the experiment shows, with citations to the papers and book chapters behind it.</p>
             </ModuleSection>
             <ReferenceList refs={refs} />
-            <p class="mt-8">
-                <Button onClick={() => setRuns((n) => n + 1)}>Play again</Button>
-            </p>
         </Frame>
     )
 }

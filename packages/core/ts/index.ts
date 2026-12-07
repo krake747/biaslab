@@ -22,6 +22,23 @@ import {
     Result$Ok$0,
 } from "../build/dev/javascript/biaslab_core/gleam.mjs";
 import type { List, Result } from "../build/dev/javascript/prelude.d.mts";
+import {
+    Choice$Gamble,
+    Choice$Sure,
+    Domain$isGains,
+    Item$Item$amount,
+    Item$Item$chance,
+    Item$Item$domain,
+    Item$Item$id,
+    Item$Item$sure,
+    type Bracket,
+    item_bank,
+    ladder_gain,
+    ladder_next,
+    ladder_ratio,
+    ladder_start,
+    lambda_from_ratio,
+} from "../build/dev/javascript/biaslab_core/items.mjs";
 
 export type CoreErrorKind = "NonFiniteInput" | "OutOfRangeParameter" | "UndefinedPower";
 
@@ -99,4 +116,50 @@ export function certaintyEquivalent(
     lambda: number,
 ): CoreResult<number> {
     return toResult<number>(gleamCertaintyEquivalent(v, alpha, beta, lambda));
+}
+
+export type Choice = "gamble" | "sure";
+
+export type Item = {
+    id: string;
+    chance: number;
+    amount: number;
+    sure: number;
+    domain: "gains" | "losses";
+};
+
+export type Ladder = Bracket;
+
+function toItem(raw: Parameters<typeof Item$Item$id>[0]): Item {
+    return {
+        id: Item$Item$id(raw),
+        chance: Item$Item$chance(raw),
+        amount: Item$Item$amount(raw),
+        sure: Item$Item$sure(raw),
+        domain: Domain$isGains(Item$Item$domain(raw)) ? "gains" : "losses",
+    };
+}
+
+export function itemBank(): Array<Item> {
+    return item_bank().toArray().map(toItem);
+}
+
+export function ladderStart(): Ladder {
+    return ladder_start();
+}
+
+export function ladderGain(ladder: Ladder): number {
+    return ladder_gain(ladder);
+}
+
+export function ladderNext(ladder: Ladder, choice: Choice): Ladder {
+    return ladder_next(ladder, choice === "gamble" ? Choice$Gamble() : Choice$Sure());
+}
+
+export function ladderRatio(ladder: Ladder): CoreResult<number> {
+    return toResult<number>(ladder_ratio(ladder));
+}
+
+export function lambdaFromRatio(ratio: number, alpha: number): CoreResult<number> {
+    return toResult<number>(lambda_from_ratio(ratio, alpha));
 }

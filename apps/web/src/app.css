@@ -8,3 +8,21 @@ body {
     background-color: #ffffff;
     color: #1c1917;
 }
+
+progress {
+    appearance: none;
+    height: 0.5rem;
+    width: 100%;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #e7e5e4;
+}
+
+progress::-webkit-progress-value {
+    background-color: #1c1917;
+}
+
+progress::-moz-progress-bar {
+    background-color: #1c1917;
+}
