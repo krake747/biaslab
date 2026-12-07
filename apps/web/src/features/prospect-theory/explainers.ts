@@ -5,6 +5,7 @@ type Explainer = {
     book: string
     body: string
     quote?: { text: string; citation: string }
+    figure?: { kind: "reference-sets" } | { kind: "editing-phases" }
 }
 
 export const explainers: Array<Explainer> = [
@@ -14,6 +15,7 @@ export const explainers: Array<Explainer> = [
         paperIds: ["kt1979"],
         book: "Ch. 25 Bernoulli's Errors, p. 226, problems 3 and 4 on p. 236; Ch. 26 Prospect Theory, p. 234 and p. 237",
         body: "Outcomes are judged as gains or losses from a reference point, usually the status quo. The same euro can feel like a win or a loss depending on what you expected. That is why a pay rise can disappoint when a colleague gets more.",
+        figure: { kind: "reference-sets" },
     },
     {
         id: "loss-aversion",
@@ -67,6 +69,7 @@ export const explainers: Array<Explainer> = [
         paperIds: ["kt1979"],
         book: "Not named in the book",
         body: "The 1979 theory runs in two phases. An editing phase codes outcomes as gains or losses, combines equal outcomes, and cancels shared parts, then an evaluation phase values what remains. The 1992 cumulative version drops the editing phase and values the whole prospect directly.",
+        figure: { kind: "editing-phases" },
     },
     {
         id: "1979-versus-1992",
